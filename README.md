@@ -20,9 +20,12 @@ publish an artifact belongs there, not here.
 
 ## What the preset sets
 
-- `schedule:weekly` (Monday before 4am), no dashboard. `prHourlyLimit` and
+- `schedule:weekly` (Monday before 4am). `prHourlyLimit` and
   `prConcurrentLimit` cap the volume. Non-major and major updates automerge once
   checks pass. Vulnerability fixes bypass the schedule.
+- A Dependency Dashboard issue in each repository. Ticking an update there
+  creates its PR on the next run, ahead of the schedule and
+  `minimumReleaseAge`.
 - A 7-day `minimumReleaseAge`, so a compromised release has time to be yanked
   before it is proposed. Vulnerability fixes bypass this.
 - `semanticCommits` with everything defaulting to `chore`. `config:recommended`

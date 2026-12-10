@@ -10,7 +10,7 @@
   "automergeStrategy": "squash",
   "platformAutomerge": true,
   "rebaseWhen": "behind-base-branch",
-  "dependencyDashboard": false,
+  "dependencyDashboard": true,
   "labels": [
     "dependencies",
     "renovate"
