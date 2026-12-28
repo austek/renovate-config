@@ -107,6 +107,25 @@
       ],
       "automerge": true,
       "automergeType": "pr"
+    },
+    {
+      "description": "Shared-workflow repos change often, dependency bumps included, and each change opens a PR in every consumer. Take their non-major updates in the weekly group instead.",
+      "matchSourceUrls": [
+        "https://github.com/ZirekHQ/.github",
+        "https://github.com/hominux/.github"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "schedule": [
+        "* 0-3 * * 1"
+      ],
+      "groupName": "non-major dependencies",
+      "prPriority": 0
     }
   ],
   "ignoreDeps": [

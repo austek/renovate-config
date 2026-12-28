@@ -40,16 +40,24 @@ publish an artifact belongs there, not here.
   `first-party artifacts` PR. They skip the seven-day `minimumReleaseAge` and the
   weekly window, and carry a higher `prPriority` so they open first under the PR
   limits. Renovate opens a PR and enables native auto-merge
-  (`platformAutomerge: true`), so it merges once checks pass. Each consuming
-  repository must mark every status check that should block a merge as required
-  in its branch protection or ruleset. GitHub waits only for required checks, so
-  an optional check that fails does not block auto-merge. Without a required
-  check, GitHub can merge before checks finish or after they fail.
+  (`platformAutomerge: true`), so it merges once checks pass and any required
+  review is given. Each consuming repository must mark every status check that
+  should block a merge as required in its branch protection or ruleset. GitHub
+  waits only for required checks, so an optional check that fails does not block
+  auto-merge. Without a required check, GitHub can merge before checks finish or
+  after they fail.
   The Renovate app must be a ruleset bypass actor on any repo that requires
-  reviews, or its PRs wait for a human approval. `automergeType: branch`
+  reviews, or its PRs wait for a human approval. In practice native auto-merge
+  does not use that bypass: an unapproved PR merges only when a later Renovate
+  run merges it directly, often hours after its checks pass. `automergeType: branch`
   (direct push, no PR) was tried first but stalls forever on any repo whose
   base branch requires PR reviews or `pull_request`-triggered status checks,
   since those checks never fire without a PR to attach to.
+- `ZirekHQ/.github` and `hominux/.github` are the exception. They change often,
+  and each change would open a PR in every consumer, so their non-major updates
+  join the weekly `non-major dependencies` PR. They still skip
+  `minimumReleaseAge`. While that PR is open, Renovate adds new updates to it at
+  any time. Tick the group on the Dependency Dashboard to open it early.
 - `lockFileMaintenance` runs in the weekly window and automerges once checks pass, so
   transitive/lockfile versions don't rot between direct-dependency bumps.
   Renovate's vulnerability alerts only cover extracted (declared) packages, so
