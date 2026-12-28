@@ -21,8 +21,8 @@ publish an artifact belongs there, not here.
 ## What the preset sets
 
 - `schedule:weekly` (Monday before 4am). `prHourlyLimit` and
-  `prConcurrentLimit` cap the volume. Non-major and major updates automerge once
-  checks pass. Vulnerability fixes bypass the schedule.
+  `prConcurrentLimit` cap the volume. Updates automerge once checks pass.
+  Vulnerability fixes bypass the schedule.
 - A Dependency Dashboard issue in each repository. Ticking an update there
   creates its PR on the next run, ahead of the schedule and
   `minimumReleaseAge`.
@@ -34,6 +34,10 @@ publish an artifact belongs there, not here.
 - Two groups: `non-major dependencies` (minor, patch, digest, pin) and
   `major dependencies`. A failing non-major bump holds the whole group until
   fixed or ignored.
+- Major updates open no PR until someone ticks their group on the Dependency
+  Dashboard, because they often need code changes. This includes majors of the
+  first-party packages below. One tick covers the whole group, and a major that
+  appears while the group's PR is open joins it without another tick.
 - Each dependency jumps straight to its latest major instead of stepping
   through every intermediate one.
 - ZirekHQ, hominux and compress4j bumps automerge and group into one
