@@ -76,11 +76,12 @@
       "automergeType": "pr"
     },
     {
-      "description": "Bundle majors into one PR.",
+      "description": "Hold majors on the dashboard until someone ticks them: they often need code changes. Ticked ones share one PR.",
       "matchUpdateTypes": [
         "major"
       ],
       "groupName": "major dependencies",
+      "dependencyDashboardApproval": true,
       "automerge": true,
       "automergeType": "pr"
     },
